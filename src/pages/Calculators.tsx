@@ -25,6 +25,7 @@ import AaGradientCalculator from '@/components/calculators/AaGradientCalculator'
 import { useParams, useNavigate } from 'react-router-dom';
 import { FavoriteButton } from '@/components/ui/FavoriteButton';
 import { useFavorites } from '@/hooks/use-favorites';
+import { useToast } from '@/hooks/use-toast';
 
 const calculatorCategories = [
   {
@@ -159,6 +160,7 @@ const Calculators = () => {
   const { calculatorId } = useParams<{ calculatorId?: string }>();
   const navigate = useNavigate();
   const { favorites, addFavorite, removeFavorite, isFavorite } = useFavorites();
+  const { toast } = useToast();
 
   // Scroll to top when navigating to a calculator page
   useEffect(() => {
@@ -177,11 +179,15 @@ const Calculators = () => {
               <h1 className="text-2xl font-bold tracking-tight">{calcName} Calculator</h1>
               <FavoriteButton
                 favorited={isFavorite(calcName)}
-                onClick={() =>
-                  isFavorite(calcName)
-                    ? removeFavorite(calcName)
-                    : addFavorite(calcName)
-                }
+                onClick={() => {
+                  if (isFavorite(calcName)) {
+                    removeFavorite(calcName);
+                    toast({ title: 'Removed from favorites' });
+                  } else {
+                    addFavorite(calcName);
+                    toast({ title: 'Added to favorites' });
+                  }
+                }}
               />
             </div>
             <Button variant="outline" onClick={() => navigate('/calculators')}>Back to Calculators</Button>
@@ -241,11 +247,15 @@ const Calculators = () => {
                       <div className="absolute top-3 right-3 z-10">
                         <FavoriteButton
                           favorited={isFavorite(calculator.name)}
-                          onClick={() =>
-                            isFavorite(calculator.name)
-                              ? removeFavorite(calculator.name)
-                              : addFavorite(calculator.name)
-                          }
+                          onClick={() => {
+                            if (isFavorite(calculator.name)) {
+                              removeFavorite(calculator.name);
+                              toast({ title: 'Removed from favorites' });
+                            } else {
+                              addFavorite(calculator.name);
+                              toast({ title: 'Added to favorites' });
+                            }
+                          }}
                         />
                       </div>
                       <CardHeader className="pb-2">
@@ -306,11 +316,15 @@ const Calculators = () => {
                     <div className="absolute top-3 right-3 z-10">
                       <FavoriteButton
                         favorited={isFavorite(calculator.name)}
-                        onClick={() =>
-                          isFavorite(calculator.name)
-                            ? removeFavorite(calculator.name)
-                            : addFavorite(calculator.name)
-                        }
+                        onClick={() => {
+                          if (isFavorite(calculator.name)) {
+                            removeFavorite(calculator.name);
+                            toast({ title: 'Removed from favorites' });
+                          } else {
+                            addFavorite(calculator.name);
+                            toast({ title: 'Added to favorites' });
+                          }
+                        }}
                       />
                     </div>
                     <CardHeader className="pb-2">
