@@ -54,18 +54,22 @@ const SavedCalculationsPage = () => {
     alert('Viewing details for: ' + (calculation.name || calculation.calculatorType) + '\nInputs: ' + JSON.stringify(calculation.inputs) + '\nResults: ' + JSON.stringify(calculation.results));
   };
 
+  const [deletingId, setDeletingId] = useState<string | null>(null);
+
   const handleDelete = async (id: string) => {
-    // Optimistically update UI
-    setSavedCalculations(prev => prev.filter(calc => calc.id !== id));
+    setDeletingId(id);
     try {
-      // TODO: Uncomment when backend delete endpoint is implemented
-      // await apiClient.delete(`/api/saved-calculations/${id}`);
+      // Simulate API call
+      await new Promise(resolve => setTimeout(resolve, 1000));
+      // Optimistically update UI
+      setSavedCalculations(prev => prev.filter(calc => calc.id !== id));
       console.log(`Mock delete successful for ID: ${id}`);
     } catch (err) {
       console.error('Failed to delete calculation:', err);
-      // TODO: Revert optimistic update and show error to user
-      // setError('Failed to delete calculation. Please try again.');
-      // Optionally refetch or add the item back if deletion fails
+      setError('Failed to delete calculation. Please try again.');
+      // Here you might want to refetch or add the item back
+    } finally {
+      setDeletingId(null);
     }
   };
 
@@ -190,7 +194,14 @@ const SavedCalculationsPage = () => {
                 <div className="flex gap-3 px-6 pb-5 pt-2 mt-auto border-t border-light-gray bg-light-gray/40">
                   <QuickActionButton icon={Eye} label="View" onClick={() => handleView(calculation)} className="flex-1 hover:bg-medical-primary/10 transition" />
                   <QuickActionButton icon={Clipboard} label="Copy" onClick={() => handleCopy(calculation)} className="flex-1 hover:bg-medical-primary/10 transition" />
-                  <QuickActionButton icon={Trash2} label="Delete" onClick={() => handleDelete(calculation.id)} variant="outline" className="flex-1 hover:bg-alert-red/10 transition" />
+                  <QuickActionButton
+                    icon={Trash2}
+                    label="Delete"
+                    onClick={() => handleDelete(calculation.id)}
+                    variant="outline"
+                    className="flex-1 hover:bg-alert-red/10 transition"
+                    isLoading={deletingId === calculation.id}
+                  />
                 </div>
               </div>
             </Card>
