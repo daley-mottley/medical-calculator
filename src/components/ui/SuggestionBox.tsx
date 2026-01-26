@@ -135,7 +135,17 @@ export const SuggestionBox = () => {
               maxLength={MAX_CHARS}
             />
             <div className="flex justify-between items-center text-xs text-muted-foreground mb-2">
-              <span>{charCount} / {MAX_CHARS} characters</span>
+              <span
+                className={`transition-colors ${
+                  charCount > MAX_CHARS * 0.9 && charCount < MAX_CHARS
+                    ? "text-yellow-500"
+                    : charCount === MAX_CHARS
+                    ? "text-destructive"
+                    : ""
+                }`}
+              >
+                {charCount} / {MAX_CHARS} characters
+              </span>
             </div>
             <div className="flex justify-end gap-2 mt-2">
               <Button type="submit" disabled={loading || !suggestion.trim()} className="flex items-center gap-2">
